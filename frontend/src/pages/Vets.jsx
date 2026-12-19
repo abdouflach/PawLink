@@ -13,6 +13,7 @@ import {
 import "@fontsource/manrope";
 import { getUserAvatar } from "../utils/getImageUrl";
 import CustomDropdown from "../components/CustomDropdown";
+import { API_URL } from "../config";
 
 const WILAYAS = [
   "Adrar",
@@ -206,7 +207,7 @@ const VetsPage = () => {
     const fetchVets = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:3000/api/veterinarians", {
+        const res = await fetch(`${API_URL}/veterinarians`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         const data = await res.json();

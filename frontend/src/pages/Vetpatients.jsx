@@ -7,8 +7,9 @@ import {
   User, PawPrint, Stethoscope, FileText, X as CloseIcon
 } from 'lucide-react'
 import '@fontsource/manrope'
+import { API_URL, SERVER_URL } from "../config";
 
-const BASE_URL = "http://localhost:3000/api"
+const BASE_URL = API_URL;
 const DEFAULT_AVATAR = "/default-avatar.jpg"
 
 const statusConfig = {
@@ -26,8 +27,8 @@ const resolveImageUrl = (raw) => {
   if (!raw) return DEFAULT_AVATAR
   if (raw.startsWith('data:')) return raw
   if (raw.startsWith('http')) return raw
-  if (raw.startsWith('/')) return `http://localhost:3000${raw}`
-  return `http://localhost:3000/${raw}`
+  if (raw.startsWith('/')) return `${SERVER_URL}${raw}`
+  return `${SERVER_URL}/${raw}`
 }
 
 const getPetData = (appt) => {

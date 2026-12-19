@@ -4,6 +4,7 @@ import { ArrowLeft, Star } from "lucide-react";
 import "@fontsource/manrope";
 import "@fontsource/sail";
 import { getUserAvatar } from "../utils/getImageUrl";
+import { API_URL } from "../config";
 
 const cardStyle = {
   backgroundColor: "rgba(255,255,255,0.82)",
@@ -29,13 +30,13 @@ const VetReviews = () => {
       }
       try {
         const vetRes = await fetch(
-          `http://localhost:3000/api/veterinarians/${id}`,
+          `${API_URL}/veterinarians/${id}`,
         );
         const vetData = await vetRes.json();
         if (vetData.success) setVet(vetData.data);
 
         const reviewsRes = await fetch(
-          `http://localhost:3000/api/veterinarians/${id}/reviews`,
+          `${API_URL}/veterinarians/${id}/reviews`,
         );
         const reviewsData = await reviewsRes.json();
         if (reviewsData.success) setReviews(reviewsData.data);

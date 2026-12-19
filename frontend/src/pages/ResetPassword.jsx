@@ -4,8 +4,8 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Loader, CheckCircle, ArrowLeft } from "lucide-react";
+import { API_URL } from "../config";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 const forgotSchema = z.object({
   email: z.string().email("Please enter a valid email"),

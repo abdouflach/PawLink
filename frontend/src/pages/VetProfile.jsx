@@ -21,7 +21,6 @@ import {
   X,
   Heart,
   ShoppingBag,
-  ShieldCheck,
   Package,
   ChevronRight,
   PawPrint,
@@ -31,6 +30,7 @@ import "@fontsource/manrope";
 import "@fontsource/sail";
 import { useUser } from "../components/UserContext";
 import { getImageUrl } from "../utils/getImageUrl";
+import { API_URL } from "../config";
 
 const MOCK_VET = {
   name: "Dr. Mosfa",
@@ -436,7 +436,7 @@ const VetProfile = () => {
     const token = localStorage.getItem("token");
     if (!token) return;
     try {
-      const res = await fetch(`http://localhost:3000/api/wishlist`, {
+      const res = await fetch(`${API_URL}/wishlist`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -457,8 +457,8 @@ const VetProfile = () => {
     try {
       const url =
         type === "animal"
-          ? `http://localhost:3000/api/wishlist/animal/${itemId}`
-          : `http://localhost:3000/api/wishlist/product/${itemId}`;
+          ? `${API_URL}/wishlist/animal/${itemId}`
+          : `${API_URL}/wishlist/product/${itemId}`;
       const res = await fetch(url, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
@@ -494,7 +494,7 @@ const VetProfile = () => {
         if (id) {
           // ── PUBLIC PROFILE VIEW ──
           const res = await fetch(
-            `http://localhost:3000/api/veterinarians/${id}`,
+            `${API_URL}/veterinarians/${id}`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -513,7 +513,7 @@ const VetProfile = () => {
 
           // Fetch reviews for this vet
           const reviewsRes = await fetch(
-            `http://localhost:3000/api/veterinarians/${id}/reviews`,
+            `${API_URL}/veterinarians/${id}/reviews`,
           );
           const reviewsData = await reviewsRes.json();
           if (reviewsData.success) setReviews(reviewsData.data);
@@ -521,7 +521,7 @@ const VetProfile = () => {
           // Fetch personal orders and wishlist for logged in user viewing public profile
           if (token) {
             const ordersRes = await fetch(
-              "http://localhost:3000/api/orders/my-orders",
+              `${API_URL}/orders/my-orders`,
               {
                 headers: { Authorization: `Bearer ${token}` },
               },
@@ -543,7 +543,7 @@ const VetProfile = () => {
           }
 
           const res = await fetch(
-            `http://localhost:3000/api/veterinarians/${userId}`,
+            `${API_URL}/veterinarians/${userId}`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -561,7 +561,7 @@ const VetProfile = () => {
           if (data.success) setVet(data.data);
 
           const reviewsRes = await fetch(
-            `http://localhost:3000/api/veterinarians/${userId}/reviews`,
+            `${API_URL}/veterinarians/${userId}/reviews`,
             { headers: { Authorization: `Bearer ${token}` } },
           );
           const reviewsData = await reviewsRes.json();
@@ -569,7 +569,7 @@ const VetProfile = () => {
 
           // Fetch personal orders and wishlist
           const ordersRes = await fetch(
-            "http://localhost:3000/api/orders/my-orders",
+            `${API_URL}/orders/my-orders`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -582,7 +582,7 @@ const VetProfile = () => {
 
           // Fetch my pets
           const petsRes = await fetch(
-            `http://localhost:3000/api/animals?owner=${userId}`,
+            `${API_URL}/animals?owner=${userId}`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -592,7 +592,7 @@ const VetProfile = () => {
 
           // Fetch adoption requests for my pets
           const adoptionRes = await fetch(
-            "http://localhost:3000/api/adoption-requests",
+            `${API_URL}/adoption-requests`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -639,7 +639,7 @@ const VetProfile = () => {
 
     try {
       const res = await fetch(
-        `http://localhost:3000/api/veterinarians/${id}/reviews`,
+        `${API_URL}/veterinarians/${id}/reviews`,
         {
           method: "POST",
           headers: {
@@ -694,7 +694,7 @@ const VetProfile = () => {
     try {
       if (action === "ban") {
         const res = await fetch(
-          `http://localhost:3000/api/admin/users/${id}/ban`,
+          `${API_URL}/admin/users/${id}/ban`,
           {
             method: "PUT",
             headers: {
@@ -711,7 +711,7 @@ const VetProfile = () => {
           return;
         }
       } else if (action === "delete") {
-        const res = await fetch(`http://localhost:3000/api/admin/users/${id}`, {
+        const res = await fetch(`${API_URL}/admin/users/${id}`, {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -723,7 +723,7 @@ const VetProfile = () => {
         }
       } else if (action === "warn") {
         const res = await fetch(
-          `http://localhost:3000/api/admin/users/${id}/warn`,
+          `${API_URL}/admin/users/${id}/warn`,
           {
             method: "POST",
             headers: {
@@ -741,7 +741,7 @@ const VetProfile = () => {
         }
       } else if (action === "report") {
         const reportedUserId = id;
-        const res = await fetch("http://localhost:3000/api/reports", {
+        const res = await fetch(`${API_URL}/reports`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -792,7 +792,7 @@ const VetProfile = () => {
     setAdoptionLoading(true);
     try {
       const token = localStorage.getItem("token");
-      const url = `http://localhost:3000/api/adoption-requests/${requestId}/${action}`;
+      const url = `${API_URL}/adoption-requests/${requestId}/${action}`;
       const res = await fetch(url, {
         method: "PUT",
         headers: {
@@ -805,7 +805,7 @@ const VetProfile = () => {
       if (data.success) {
         // Refresh requests
         const adoptionRes = await fetch(
-          "http://localhost:3000/api/adoption-requests",
+          `${API_URL}/adoption-requests`,
           {
             headers: { Authorization: `Bearer ${token}` },
           },
@@ -817,7 +817,7 @@ const VetProfile = () => {
         const savedUser = JSON.parse(localStorage.getItem("user") || "{}");
         const userId = savedUser?._id || savedUser?.id;
         const petsRes = await fetch(
-          `http://localhost:3000/api/animals?owner=${userId}`,
+          `${API_URL}/animals?owner=${userId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           },

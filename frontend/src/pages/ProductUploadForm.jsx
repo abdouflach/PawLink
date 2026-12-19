@@ -19,9 +19,9 @@ import {
 } from "lucide-react";
 import "@fontsource/manrope";
 import "@fontsource/sail";
+import { API_URL } from "../config";
 import { getImageUrl } from "../utils/getImageUrl"; // Import the utility
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 const CATEGORIES = [
   "Food",

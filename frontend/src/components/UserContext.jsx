@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useRef } from "react";
+import { API_URL } from "../config";
 
 const UserContext = createContext(null);
 
@@ -62,7 +63,7 @@ export const UserProvider = ({ children }) => {
       }
 
       try {
-        const res = await fetch("http://localhost:3000/api/auth/me", {
+        const res = await fetch(`${API_URL}/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {
@@ -108,7 +109,7 @@ export const UserProvider = ({ children }) => {
     });
   };
 
-  const BASE_URL = "http://localhost:3000/api";
+  const BASE_URL = API_URL;
   const getToken = () => localStorage.getItem("token");
 
   useEffect(() => {

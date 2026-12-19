@@ -9,6 +9,7 @@ import "@fontsource/manrope";
 import "@fontsource/sail";
 import { getUserAvatar } from "../utils/getImageUrl";
 import CustomDropdown from "../components/CustomDropdown";
+import { API_URL } from "../config";
 
 const NAV_ITEMS = [
   { icon: <LayoutDashboard size={18} />, label: "Overview", route: "/admin" },
@@ -76,7 +77,7 @@ const AdminReports = () => {
       qs.set("limit", "200");
 
       const res = await fetch(
-        `http://localhost:3000/api/admin/reports?${qs.toString()}`,
+        `${API_URL}/admin/reports?${qs.toString()}`,
         { headers: { Authorization: `Bearer ${token}` } },
       );
 
@@ -143,7 +144,7 @@ const AdminReports = () => {
     }
     try {
       const res = await fetch(
-        `http://localhost:3000/api/admin/reports/${reportId}/status`,
+        `${API_URL}/admin/reports/${reportId}/status`,
         {
           method: "PATCH",
           headers: {

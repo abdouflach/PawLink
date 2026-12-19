@@ -12,6 +12,7 @@ import ScrollReveal from "../components/ScrollReveal";
 import AnimatedCounter from "../components/AnimatedCounter";
 import { useScrollProgress, useParallax } from "../hooks/useScrollReveal";
 import "../Styles/ScrollAnimations.css";
+import { API_URL } from "../config";
 
 // Floating animation component
 const FloatingBackground = () => {
@@ -164,25 +165,25 @@ const HomePage = () => {
 
   useEffect(() => {
     // Fetch products
-    fetch("http://localhost:3000/api/products?limit=8")
+    fetch(`${API_URL}/products?limit=8`)
       .then((res) => res.json())
       .then((data) => setProducts(data.data || []))
       .catch((err) => console.error(err));
 
     // Fetch animals/pets (limit 3)
-    fetch("http://localhost:3000/api/animals?limit=3")
+    fetch(`${API_URL}/animals?limit=3`)
       .then((res) => res.json())
       .then((data) => setAnimals(data.data || []))
       .catch((err) => console.error(err));
 
     // Fetch veterinarians (limit 3)
-    fetch("http://localhost:3000/api/veterinarians?limit=3")
+    fetch(`${API_URL}/veterinarians?limit=3`)
       .then((res) => res.json())
       .then((data) => setVets(data.data || []))
       .catch((err) => console.error(err));
 
     // Fetch feedback
-    fetch("http://localhost:3000/api/feedback")
+    fetch(`${API_URL}/feedback`)
       .then((res) => res.json())
       .then((data) => {
         const feedbackData = (data.data || []).map((item) => ({

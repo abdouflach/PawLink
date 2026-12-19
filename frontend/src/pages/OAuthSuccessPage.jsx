@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useUser } from "../components/UserContext";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config";
 
 const OAuthSuccessPage = () => {
   const { updateUser } = useUser();
@@ -23,7 +24,7 @@ const OAuthSuccessPage = () => {
       localStorage.setItem("token", token);
 
       // Fetch user data from backend
-      fetch("http://localhost:3000/api/auth/me", {
+      fetch(`${API_URL}/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       })
         .then((res) => res.json())

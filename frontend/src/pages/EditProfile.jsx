@@ -5,6 +5,7 @@ import '@fontsource/manrope'
 import '@fontsource/sail'
 import { useUser } from "../components/UserContext";
 import { getImageUrl, getUserAvatar } from "../utils/getImageUrl";
+import { API_URL } from "../config";
 
 const roleLabel = {
   user: "User",
@@ -157,9 +158,9 @@ const handleBack = () => {
     payload.telegram = form.telegram;
 
     const endpoints = {
-      veterinarian: `http://localhost:3000/api/veterinarians/${userId}`,
-      petshop: `http://localhost:3000/api/petshops/${userId}`,
-      user: `http://localhost:3000/api/users/${userId}`,
+      veterinarian: `${API_URL}/veterinarians/${userId}`,
+      petshop: `${API_URL}/petshops/${userId}`,
+      user: `${API_URL}/users/${userId}`,
     };
     const endpoint = endpoints[user.role] || endpoints.user;
 

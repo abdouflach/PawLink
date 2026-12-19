@@ -4,6 +4,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Loader } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config";
 
 const schema = z.object({
   email: z.string().email("Please enter a valid email"),
@@ -12,7 +13,6 @@ const schema = z.object({
 
 const images = ["/slider1.jpg", "/slider2.jpg", "/slider3.jpg"];
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 const oauthErrorMessage = (code) => {
   const map = {
@@ -63,7 +63,7 @@ const LoginPage = () => {
 
     if (token) {
       localStorage.setItem("token", token);
-      fetch("http://localhost:3000/api/auth/me", {
+      fetch(`${API_URL}/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       })
         .then((res) => res.json())
@@ -82,7 +82,7 @@ const LoginPage = () => {
     setSubmitting(true);
     setSubmitError(null);
     try {
-      const response = await fetch("http://localhost:3000/api/auth/login", {
+      const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

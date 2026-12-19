@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Camera, ChevronRight, Clock, AlertCircle, Check } 
 import '@fontsource/manrope'
 import '@fontsource/sail'
 import CustomDropdown from "../components/CustomDropdown";
+import { API_URL } from "../config";
 
 const BookAppointment = () => {
   const { vetId } = useParams()
@@ -143,7 +144,7 @@ const BookAppointment = () => {
         },
       }
 
-      const res = await fetch(`http://localhost:3000/api/veterinarians/${vetId}/appointments`, {
+      const res = await fetch(`${API_URL}/veterinarians/${vetId}/appointments`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

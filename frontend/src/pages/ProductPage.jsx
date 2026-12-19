@@ -27,6 +27,7 @@ import CartDrawer from "../components/CartDrawer";
 import { fetchProductById } from "../utils/products";
 import { getImageUrl } from "../utils/getImageUrl";
 import CustomDropdown from "../components/CustomDropdown";
+import { API_URL, SERVER_URL } from "../config";
 const WILAYAS = [
   "Adrar",
   "Chlef",
@@ -262,7 +263,7 @@ const ProductPage = () => {
         const data = await fetchProductById(id);
         setProduct(data);
         const reviewsRes = await fetch(
-          `http://localhost:3000/api/products/${id}/reviews`,
+          `${API_URL}/products/${id}/reviews`,
         );
         const reviewsData = await reviewsRes.json();
         if (reviewsData.success) setReviews(reviewsData.data);
@@ -287,7 +288,7 @@ const ProductPage = () => {
         return;
       }
       // ✅ After
-      const cartRes = await fetch("http://localhost:3000/api/cart", {
+      const cartRes = await fetch(`${API_URL}/cart`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -300,7 +301,7 @@ const ProductPage = () => {
         await showAlert(cartData.message, { title: "Error", variant: "error" });
         return; // ← stop here, don't place order
       }
-      const res = await fetch("http://localhost:3000/api/orders", {
+      const res = await fetch(`${API_URL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -380,7 +381,7 @@ const ProductPage = () => {
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(
-        `http://localhost:3000/api/products/${id}/reviews`,
+        `${API_URL}/products/${id}/reviews`,
         {
           method: "POST",
           headers: {
@@ -1922,7 +1923,7 @@ const ProductPage = () => {
                                 .replace(/\\/g, "/")
                                 .split("/")
                                 .pop();
-                              return `http://localhost:3000/uploads/${cleanPath}`;
+                              return `${SERVER_URL}/uploads/${cleanPath}`;
                             }
 
                             // Check role field to determine avatar type

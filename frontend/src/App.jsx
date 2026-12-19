@@ -11,7 +11,7 @@ import VetPatients from "./pages/Vetpatients";
 import VetReviews from "./pages/VetReviews";
 import PetShopReviews from "./pages/PetShopReviews";
 import { VetSchedule } from "./pages/VetSchedule";
-import EditProfile from "./pages/Editprofile";
+import EditProfile from "./pages/EditProfile";
 import { UserProvider } from "./components/UserContext";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminReports  from "./pages/AdminReports";

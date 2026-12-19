@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import "@fontsource/manrope";
 import "@fontsource/sail";
+import { API_URL, SERVER_URL } from "../config";
 
 const NAV_ITEMS = [
   { icon: <LayoutDashboard size={18} />, label: "Overview", route: "/admin" },
@@ -43,7 +44,7 @@ export default function ReportsManagement() {
     if (raw.startsWith("http://") || raw.startsWith("https://") || raw.startsWith("blob:")) {
       return raw;
     }
-    return `http://localhost:3000/${raw.replace(/^\//, "")}`;
+    return `${SERVER_URL}/${raw.replace(/^\//, "")}`;
   };
 
   useEffect(() => {
@@ -53,7 +54,7 @@ export default function ReportsManagement() {
         if (cached) {
           const parsed = JSON.parse(cached);
           const rawPhoto = parsed.photo || parsed.avatar || parsed.profilePicture || parsed.profileImage || parsed.image || parsed.picture || parsed.img || parsed.userPhoto || "";
-          const photoUrl = rawPhoto ? (rawPhoto.startsWith("http") ? rawPhoto : `http://localhost:3000/${rawPhoto.replace(/^\//, "")}`) : "/vet-default.jpg";
+          const photoUrl = rawPhoto ? (rawPhoto.startsWith("http") ? rawPhoto : `${SERVER_URL}/${rawPhoto.replace(/^\//, "")}`) : "/vet-default.jpg";
           setAdmin({
             name: parsed.name || parsed.username || parsed.email || parsed.fullName || "Admin",
             role: parsed.role || parsed.type || parsed.userType || "Super Admin",
@@ -68,7 +69,7 @@ export default function ReportsManagement() {
             const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
             const payload = JSON.parse(window.atob(base64));
             const rawPhoto = payload.photo || payload.avatar || payload.profilePicture || payload.profileImage || payload.image || "";
-            const photoUrl = rawPhoto ? (rawPhoto.startsWith("http") ? rawPhoto : `http://localhost:3000/${rawPhoto.replace(/^\//, "")}`) : "/vet-default.jpg";
+            const photoUrl = rawPhoto ? (rawPhoto.startsWith("http") ? rawPhoto : `${SERVER_URL}/${rawPhoto.replace(/^\//, "")}`) : "/vet-default.jpg";
             setAdmin({
               name: payload.name || payload.username || payload.email || payload.fullName || "Admin",
               role: payload.role || payload.type || "Super Admin",
@@ -97,16 +98,16 @@ export default function ReportsManagement() {
         return;
       }
       const [vetsRes, shopsRes, vetStatsRes, shopStatsRes] = await Promise.all([
-        fetch("http://localhost:3000/api/admin/vets/pending", {
+        fetch(`${API_URL}/admin/vets/pending`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        fetch("http://localhost:3000/api/admin/petshops/pending", {
+        fetch(`${API_URL}/admin/petshops/pending`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        fetch("http://localhost:3000/api/admin/analytics/vets", {
+        fetch(`${API_URL}/admin/analytics/vets`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        fetch("http://localhost:3000/api/admin/analytics/petshops", {
+        fetch(`${API_URL}/admin/analytics/petshops`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ]);
@@ -143,7 +144,7 @@ export default function ReportsManagement() {
     if (!ok) return;
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:3000/api/admin/vets/${vetId}/approve`, {
+      const response = await fetch(`${API_URL}/admin/vets/${vetId}/approve`, {
         method: "PUT", headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
@@ -163,7 +164,7 @@ export default function ReportsManagement() {
     }
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:3000/api/admin/vets/${rejectId}/reject`, {
+      const response = await fetch(`${API_URL}/admin/vets/${rejectId}/reject`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ rejectionReason }),
@@ -186,7 +187,7 @@ export default function ReportsManagement() {
     if (!ok) return;
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:3000/api/admin/petshops/${shopId}/approve`, {
+      const response = await fetch(`${API_URL}/admin/petshops/${shopId}/approve`, {
         method: "PUT", headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
@@ -206,7 +207,7 @@ export default function ReportsManagement() {
     }
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:3000/api/admin/petshops/${rejectId}/reject`, {
+      const response = await fetch(`${API_URL}/admin/petshops/${rejectId}/reject`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ rejectionReason }),
@@ -672,14 +673,14 @@ export default function ReportsManagement() {
               <h3 style={{ fontSize: "1rem", fontWeight: "600", color: "#2d3a2e", marginBottom: "12px" }}>Verification Documents</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 {selectedVet.licenseCertificate ? (
-                  <a href={`http://localhost:3000/${selectedVet.licenseCertificate.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer" style={{ color: "#388e3c", textDecoration: "none", fontWeight: 600, fontSize: "0.9rem", padding: "8px", backgroundColor: "rgba(56,142,60,0.1)", borderRadius: "6px" }}>
+                  <a href={`${SERVER_URL}/${selectedVet.licenseCertificate.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer" style={{ color: "#388e3c", textDecoration: "none", fontWeight: 600, fontSize: "0.9rem", padding: "8px", backgroundColor: "rgba(56,142,60,0.1)", borderRadius: "6px" }}>
                     License Certificate →
                   </a>
                 ) : (
                   <p style={{ color: "#aaa", fontSize: "0.9rem" }}>License Certificate: Not uploaded</p>
                 )}
                 {selectedVet.identificationDocument ? (
-                  <a href={`http://localhost:3000/${selectedVet.identificationDocument.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer" style={{ color: "#388e3c", textDecoration: "none", fontWeight: 600, fontSize: "0.9rem", padding: "8px", backgroundColor: "rgba(56,142,60,0.1)", borderRadius: "6px" }}>
+                  <a href={`${SERVER_URL}/${selectedVet.identificationDocument.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer" style={{ color: "#388e3c", textDecoration: "none", fontWeight: 600, fontSize: "0.9rem", padding: "8px", backgroundColor: "rgba(56,142,60,0.1)", borderRadius: "6px" }}>
                     Identification Document →
                   </a>
                 ) : (

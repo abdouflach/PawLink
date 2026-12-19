@@ -1,6 +1,6 @@
+import { API_URL } from "../config";
 // backend API URLs
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:3000/api";
+const API_BASE_URL = API_URL;
 
 // Get all notifications
 export const getNotifications = async (

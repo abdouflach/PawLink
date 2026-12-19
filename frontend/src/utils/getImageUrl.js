@@ -1,3 +1,4 @@
+import { SERVER_URL } from "../config";
 const IMAGE_KEYS = [
   "image",
   "url",
@@ -53,10 +54,10 @@ const normalizeSource = (source) => {
   const normalized = source.replaceAll("\\", "/");
   const uploadsIndex = normalized.toLowerCase().indexOf("/uploads/");
   if (uploadsIndex !== -1) {
-    return `http://localhost:3000${normalized.slice(uploadsIndex)}`;
+    return `${SERVER_URL}${normalized.slice(uploadsIndex)}`;
   }
 
-  return `http://localhost:3000/${normalized.replace(/^\//, "")}`;
+  return `${SERVER_URL}/${normalized.replace(/^\//, "")}`;
 };
 
 export const getImageUrl = (image, fallback = null) => {

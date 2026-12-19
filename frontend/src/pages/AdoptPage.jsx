@@ -22,8 +22,8 @@ import "@fontsource/manrope";
 import "@fontsource/sail";
 import { useUser } from "../components/UserContext";
 import { getImageUrl } from "../utils/getImageUrl";
+import { API_URL } from "../config";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 const STEPS = [
   { id: 1, icon: <Home size={16} />, label: "Living Situation" },

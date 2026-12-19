@@ -5,6 +5,7 @@ import { Eye, EyeOff, ShieldCheck, AlertCircle } from 'lucide-react'
 import { useUser } from "../components/UserContext"; 
 import '@fontsource/manrope'
 import '@fontsource/sail'
+import { API_URL } from "../config";
 
 const AdminLogin = () => {
   const navigate = useNavigate()
@@ -30,7 +31,7 @@ const AdminLogin = () => {
     setServerError('')
     
     try {
-      const res = await fetch('http://localhost:3000/api/admin/login', {
+      const res = await fetch(`${API_URL}/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: data.username, password: data.password }),

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { Eye, EyeOff, Loader } from 'lucide-react'
+import { API_URL } from "../config";
 
 const IMAGES = ['/slider1.jpg', '/slider2.jpg', '/slider3.jpg']
 
@@ -224,7 +225,7 @@ const SignUp = () => {
     setSuccessMessage(null)
 
     try {
-      const response = await fetch('http://localhost:3000/api/auth/register', {
+      const response = await fetch(`${API_URL}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(buildPayload(data)),
@@ -397,7 +398,7 @@ const SignUp = () => {
                 style={s.socialBtn}
                 onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#3A5A40')}
                 onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#DAD7CD')}
-                onClick={() => window.location.assign('http://localhost:3000/api/auth/google')}
+                onClick={() => window.location.assign(`${API_URL}/auth/google`)}
               >
                 <img src="/Google.svg" alt="Google" /> Google
               </button>
@@ -406,7 +407,7 @@ const SignUp = () => {
                 style={s.socialBtn}
                 onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#1877F2')}
                 onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#DAD7CD')}
-                onClick={() => window.location.assign('http://localhost:3000/api/auth/facebook')}
+                onClick={() => window.location.assign(`${API_URL}/auth/facebook`)}
               >
                 <img src="/Facebook2.svg" alt="Facebook" /> Facebook
               </button>

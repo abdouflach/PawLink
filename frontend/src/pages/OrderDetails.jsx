@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { getImageUrl } from "../utils/getImageUrl";
 import { useUser } from "../components/UserContext";
+import { API_URL } from "../config";
 
 const OrderDetails = () => {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ const OrderDetails = () => {
           return;
         }
 
-        const res = await fetch("http://localhost:3000/api/orders/my-orders", {
+        const res = await fetch(`${API_URL}/orders/my-orders`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

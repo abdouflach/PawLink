@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import "@fontsource/manrope";
 import "@fontsource/sail";
+import { API_URL, SERVER_URL } from "../config";
 
 const NAV_ITEMS = [
   { icon: <LayoutDashboard size={18} />, label: "Overview", route: "/admin" },
@@ -45,7 +46,7 @@ export default function UserManagement() {
         if (cached) {
           const parsed = JSON.parse(cached);
           const rawPhoto = parsed.photo || parsed.avatar || parsed.profilePicture || parsed.profileImage || parsed.image || parsed.picture || parsed.img || parsed.userPhoto || "";
-          const photoUrl = rawPhoto ? (rawPhoto.startsWith("http") ? rawPhoto : `http://localhost:3000/${rawPhoto.replace(/^\//, "")}`) : "/vet-default.jpg";
+          const photoUrl = rawPhoto ? (rawPhoto.startsWith("http") ? rawPhoto : `${SERVER_URL}/${rawPhoto.replace(/^\//, "")}`) : "/vet-default.jpg";
           setAdmin({
             name: parsed.name || parsed.username || parsed.email || parsed.fullName || "Admin",
             role: parsed.role || parsed.type || parsed.userType || "Super Admin",
@@ -60,7 +61,7 @@ export default function UserManagement() {
             const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
             const payload = JSON.parse(window.atob(base64));
             const rawPhoto = payload.photo || payload.avatar || payload.profilePicture || payload.profileImage || payload.image || "";
-            const photoUrl = rawPhoto ? (rawPhoto.startsWith("http") ? rawPhoto : `http://localhost:3000/${rawPhoto.replace(/^\//, "")}`) : "/vet-default.jpg";
+            const photoUrl = rawPhoto ? (rawPhoto.startsWith("http") ? rawPhoto : `${SERVER_URL}/${rawPhoto.replace(/^\//, "")}`) : "/vet-default.jpg";
             setAdmin({
               name: payload.name || payload.username || payload.email || payload.fullName || "Admin",
               role: payload.role || payload.type || "Super Admin",
@@ -92,7 +93,7 @@ export default function UserManagement() {
         navigate("/admin/login");
         return;
       }
-      const response = await fetch("http://localhost:3000/api/admin/users", {
+      const response = await fetch(`${API_URL}/admin/users`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -117,7 +118,7 @@ export default function UserManagement() {
     if (!ok) return;
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:3000/api/admin/users/${userId}/ban`, {
+      const response = await fetch(`${API_URL}/admin/users/${userId}/ban`, {
         method: "PUT", headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) { fetchUsers(); await showAlert("User banned successfully", { title: "Success", variant: "success" }); }
@@ -130,7 +131,7 @@ export default function UserManagement() {
     if (!ok) return;
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:3000/api/admin/users/${userId}/unban`, {
+      const response = await fetch(`${API_URL}/admin/users/${userId}/unban`, {
         method: "PUT", headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) { fetchUsers(); await showAlert("User unbanned successfully", { title: "Success", variant: "success" }); }
@@ -143,7 +144,7 @@ export default function UserManagement() {
     if (!ok) return;
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:3000/api/admin/users/${userId}`, {
+      const response = await fetch(`${API_URL}/admin/users/${userId}`, {
         method: "DELETE", headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) { fetchUsers(); await showAlert("User deleted successfully", { title: "Success", variant: "success" }); }

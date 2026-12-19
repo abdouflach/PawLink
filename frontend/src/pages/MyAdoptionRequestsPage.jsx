@@ -3,8 +3,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Calendar, CircleCheck, Clock3, CircleX } from "lucide-react";
 import "@fontsource/manrope";
 import { getImageUrl } from "../utils/getImageUrl";
+import { API_URL } from "../config";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 const STATUS_META = {
   pending: {

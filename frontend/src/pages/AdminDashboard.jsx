@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import "@fontsource/manrope";
 import "@fontsource/sail";
+import { API_URL, SERVER_URL } from "../config";
 
 const NAV_ITEMS = [
   { icon: <LayoutDashboard size={18} />, label: "Overview", route: "/admin" },
@@ -54,7 +55,7 @@ export default function AdminDashboard() {
           const photoUrl = rawPhoto
             ? rawPhoto.startsWith("http")
               ? rawPhoto
-              : `http://localhost:3000/${rawPhoto.replace(/^\//, "")}`
+              : `${SERVER_URL}/${rawPhoto.replace(/^\//, "")}`
             : "/vet-default.jpg";
           setAdmin({
             name: parsed.name || parsed.username || parsed.email || parsed.fullName || "Admin",
@@ -75,7 +76,7 @@ export default function AdminDashboard() {
             const photoUrl = rawPhoto
               ? rawPhoto.startsWith("http")
                 ? rawPhoto
-                : `http://localhost:3000/${rawPhoto.replace(/^\//, "")}`
+                : `${SERVER_URL}/${rawPhoto.replace(/^\//, "")}`
               : "/vet-default.jpg";
             setAdmin({
               name: payload.name || payload.username || payload.email || payload.fullName || "Admin",
@@ -106,16 +107,16 @@ export default function AdminDashboard() {
         const headers = { Authorization: `Bearer ${token}` };
 
         const [usersRes, shopsRes, vetsRes, reportsRes] = await Promise.all([
-          fetch("http://localhost:3000/api/admin/users", { headers })
+          fetch(`${API_URL}/admin/users`, { headers })
             .then((r) => (r.ok ? r.json() : { data: [] }))
             .catch(() => ({ data: [] })),
-          fetch("http://localhost:3000/api/admin/petshops/pending", { headers })
+          fetch(`${API_URL}/admin/petshops/pending`, { headers })
             .then((r) => (r.ok ? r.json() : { data: [] }))
             .catch(() => ({ data: [] })),
-          fetch("http://localhost:3000/api/admin/vets/pending", { headers })
+          fetch(`${API_URL}/admin/vets/pending`, { headers })
             .then((r) => (r.ok ? r.json() : { data: [] }))
             .catch(() => ({ data: [] })),
-          fetch("http://localhost:3000/api/admin/reports?status=pending&limit=1", { headers })
+          fetch(`${API_URL}/admin/reports?status=pending&limit=1`, { headers })
             .then((r) => (r.ok ? r.json() : { pagination: { totalRecords: 0 } }))
             .catch(() => ({ pagination: { totalRecords: 0 } })),
         ]);

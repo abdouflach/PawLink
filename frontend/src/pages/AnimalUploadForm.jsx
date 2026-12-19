@@ -21,6 +21,7 @@ import {
 import "@fontsource/manrope";
 import "@fontsource/sail";
 import { getImageUrl } from "../utils/getImageUrl";
+import { API_URL } from "../config";
 
 const SPECIES_OPTIONS = ["Dog", "Cat", "Bird", "Rabbit", "Hamster", "Other"];
 const TRAITS = [
@@ -252,7 +253,7 @@ const handleSubmit = async () => {
     const token = localStorage.getItem("token");
     if (!token) throw new Error("Please login first");
 
-    const response = await fetch("http://localhost:3000/api/animals", {
+    const response = await fetch(`${API_URL}/animals`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,

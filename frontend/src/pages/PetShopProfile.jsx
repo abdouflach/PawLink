@@ -29,6 +29,7 @@ import { useUser } from "../components/UserContext";
 import "@fontsource/manrope";
 import { getImageUrl } from "../utils/getImageUrl";
 import { fetchProducts } from "../utils/products";
+import { API_URL } from "../config";
 
 const DEFAULT_AVATAR = "/petshop-default.jpg";
 const USER_DEFAULT_AVATAR = "/default-avatar.jpg";
@@ -371,7 +372,7 @@ const PetShopProfile = () => {
     const token = localStorage.getItem("token");
     if (!token) return;
     try {
-      const res = await fetch(`http://localhost:3000/api/wishlist`, {
+      const res = await fetch(`${API_URL}/wishlist`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -392,8 +393,8 @@ const PetShopProfile = () => {
     try {
       const url =
         type === "animal"
-          ? `http://localhost:3000/api/wishlist/animal/${itemId}`
-          : `http://localhost:3000/api/wishlist/product/${itemId}`;
+          ? `${API_URL}/wishlist/animal/${itemId}`
+          : `${API_URL}/wishlist/product/${itemId}`;
       const res = await fetch(url, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
@@ -424,7 +425,7 @@ const PetShopProfile = () => {
     try {
       if (isWishlisted) {
         const res = await fetch(
-          `http://localhost:3000/api/wishlist/animal/${petId}`,
+          `${API_URL}/wishlist/animal/${petId}`,
           {
             method: "DELETE",
             headers: { Authorization: `Bearer ${token}` },
@@ -438,7 +439,7 @@ const PetShopProfile = () => {
         }
         if (res.ok) await refreshWishlist();
       } else {
-        const res = await fetch(`http://localhost:3000/api/wishlist/animal`, {
+        const res = await fetch(`${API_URL}/wishlist/animal`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -470,7 +471,7 @@ const isAdmin =
 
     try {
       // Fetch incoming adoption requests for my pets
-      const adoptionRes = await fetch("http://localhost:3000/api/adoption-requests", {
+      const adoptionRes = await fetch(`${API_URL}/adoption-requests`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const adoptionData = await adoptionRes.json();
@@ -500,7 +501,7 @@ const isAdmin =
       }
 
       // Fetch incoming product orders
-      const incomingOrdersRes = await fetch('http://localhost:3000/api/orders/shop-orders', {
+      const incomingOrdersRes = await fetch(`${API_URL}/orders/shop-orders`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       let productOrders = [];
@@ -540,7 +541,7 @@ const isAdmin =
 
         if (id) {
           // Public profile view - fetch specific shop by ID
-          const res = await fetch(`http://localhost:3000/api/petshops/${id}`, {
+          const res = await fetch(`${API_URL}/petshops/${id}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
           const data = await res.json();
@@ -564,7 +565,7 @@ const isAdmin =
                 },
           );
           // Fetch shop pets for public view
-          const petsRes = await fetch(`http://localhost:3000/api/animals?owner=${id}`, {
+          const petsRes = await fetch(`${API_URL}/animals?owner=${id}`, {
             headers: { Authorization: `Bearer ${token}` }
           });
           const petsData = await petsRes.json();
@@ -574,7 +575,7 @@ const isAdmin =
 
           // Fetch personal orders & wishlist
           const ordersRes = await fetch(
-            "http://localhost:3000/api/orders/my-orders",
+            `${API_URL}/orders/my-orders`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -585,7 +586,7 @@ const isAdmin =
           }
 
           const wishlistRes = await fetch(
-            `http://localhost:3000/api/wishlist`,
+            `${API_URL}/wishlist`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -605,7 +606,7 @@ const isAdmin =
 
           try {
             // Step 1: Get current user ID from /me endpoint
-            const meRes = await fetch("http://localhost:3000/api/auth/me", {
+            const meRes = await fetch(`${API_URL}/auth/me`, {
               headers: { Authorization: `Bearer ${token}` },
             });
 
@@ -617,7 +618,7 @@ const isAdmin =
                 // Step 2: Fetch analytics stats
                 let analyticsData = {};
                 try {
-                  const statsRes = await fetch("http://localhost:3000/api/analytics/my-stats", {
+                  const statsRes = await fetch(`${API_URL}/analytics/my-stats`, {
                     headers: { Authorization: `Bearer ${token}` },
                   });
                   if (statsRes.ok) {
@@ -673,7 +674,7 @@ const isAdmin =
           const userId = currentUserData?._id || currentUserData?.id;
 
           // Fetch my pets
-          const petsRes = await fetch(`http://localhost:3000/api/animals?owner=${userId}`, {
+          const petsRes = await fetch(`${API_URL}/animals?owner=${userId}`, {
             headers: { Authorization: `Bearer ${token}` }
           });
           const petsData = await petsRes.json();
@@ -682,7 +683,7 @@ const isAdmin =
           await refreshAllOrders();
 
           // Fetch personal orders & wishlist for own profile (outgoing)
-          const ordersRes = await fetch('http://localhost:3000/api/orders/my-orders', {
+          const ordersRes = await fetch(`${API_URL}/orders/my-orders`, {
             headers: { Authorization: `Bearer ${token}` }
           })
           if (ordersRes.ok) {
@@ -691,7 +692,7 @@ const isAdmin =
           }
 
           const wishlistRes = await fetch(
-            `http://localhost:3000/api/wishlist`,
+            `${API_URL}/wishlist`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -721,7 +722,7 @@ const isAdmin =
       const trackVisit = async () => {
         try {
           const token = localStorage.getItem("token");
-          await fetch(`http://localhost:3000/api/analytics/visit/${id}`, {
+          await fetch(`${API_URL}/analytics/visit/${id}`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -748,7 +749,7 @@ const isAdmin =
 
     try {
       const res = await fetch(
-        `http://localhost:3000/api/orders/${orderId}/accept`,
+        `${API_URL}/orders/${orderId}/accept`,
         {
           method: "PUT",
           headers: {
@@ -795,7 +796,7 @@ const isAdmin =
 
     try {
       const res = await fetch(
-        `http://localhost:3000/api/orders/${orderId}/decline`,
+        `${API_URL}/orders/${orderId}/decline`,
         {
           method: "PUT",
           headers: {
@@ -838,7 +839,7 @@ const isAdmin =
     setAdoptionLoading(true);
     try {
       const token = localStorage.getItem("token");
-      const url = `http://localhost:3000/api/adoption-requests/${requestId}/${action}`;
+      const url = `${API_URL}/adoption-requests/${requestId}/${action}`;
       const res = await fetch(url, {
         method: "PUT",
         headers: {
@@ -887,7 +888,7 @@ const isAdmin =
     try {
       if (action === "ban") {
         const res = await fetch(
-          `http://localhost:3000/api/admin/users/${targetId}/ban`,
+          `${API_URL}/admin/users/${targetId}/ban`,
           {
             method: "PUT",
             headers: {
@@ -905,7 +906,7 @@ const isAdmin =
         }
       } else if (action === "delete") {
         const res = await fetch(
-          `http://localhost:3000/api/admin/users/${targetId}`,
+          `${API_URL}/admin/users/${targetId}`,
           {
             method: "DELETE",
             headers: { Authorization: `Bearer ${token}` },
@@ -919,7 +920,7 @@ const isAdmin =
         }
       } else if (action === "warn") {
         const res = await fetch(
-          `http://localhost:3000/api/admin/users/${targetId}/warn`,
+          `${API_URL}/admin/users/${targetId}/warn`,
           {
             method: "POST",
             headers: {
@@ -937,7 +938,7 @@ const isAdmin =
         }
       } else if (action === "report") {
         const reportedUserId = targetId;
-        const res = await fetch("http://localhost:3000/api/reports", {
+        const res = await fetch(`${API_URL}/reports`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

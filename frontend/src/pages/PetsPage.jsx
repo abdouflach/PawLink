@@ -21,9 +21,9 @@ import "@fontsource/manrope";
 import { getImageUrl } from "../utils/getImageUrl";
 import CustomDropdown from "../components/CustomDropdown";
 import { useUser } from "../components/UserContext";
+import { API_URL } from "../config";
 
 
-const API_URL = "http://localhost:3000/api";
 
 const ALL_TRAITS = [
   "Friendly",
